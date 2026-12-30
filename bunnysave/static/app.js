@@ -481,7 +481,7 @@ function renderBrowser(b, data, password, body) {
     planBox.replaceChildren(h('div', { class: 'row', style: 'margin:12px 0 8px' }, h('b', {}, 'Plan'), ico('chev'), h('span', { class: 'mono' }, p.target), ...Object.entries(p.summary).map(([k, v]) => h('span', { class: 'pill' }, `${k} ${v}`))),
       ...p.warnings.map(w => h('div', { class: 'warn small' }, w)),
       h('div', { style: 'max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:10px' }, h('table', {}, h('thead', {}, h('tr', {}, ['Archive path', 'Destination', 'Size', 'Action'].map(x => h('th', {}, x)))),
-        h('tbody', {}, p.rows.map(r => h('tr', {}, h('td', { class: 'mono' }, r.path + (r.skeleton ? ' · skeleton' : '')), h('td', { class: 'mono' }, r.dest), h('td', {}, r.type === 'dir' ? '' : fmtSize(r.size)), h('td', {}, r.action)))))), p.truncated ? h('p', { class: 'muted small' }, 'Row list truncated; counts are complete.') : null);
+        h('tbody', {}, p.rows.map(r => h('tr', {}, h('td', { class: 'mono' }, r.path + (r.skeleton ? ' · skeleton' : '')), h('td', { class: 'mono' }, r.dest), h('td', {}, r.type === 'dir' ? '' : fmtSize(r.size)), h('td', {}, r.action)))))), ...(p.truncated ? [h('p', { class: 'muted small' }, 'Row list truncated; counts are complete.')] : []));
     runBtn.disabled = false; toast(Object.keys(p.summary).length ? 'Plan ready · nothing written yet' : 'Nothing to restore with these settings', Object.keys(p.summary).length ? 'ok' : 'err');
   });
   runBtn.onclick = guard(async () => {
